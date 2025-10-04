@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suivi de Projet - Plateforme de Réservation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1><i class="fas fa-chart-line"></i> Suivi de Projet</h1>
+            <p>Plateforme de Réservation - Hôtels, Vols, Tours & Événements</p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="container">
+            <ul>
+                <li><a href="#dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Tableau de Bord</a></li>
+                <li><a href="#features"><i class="fas fa-list-check"></i> Fonctionnalités</a></li>
+                <li><a href="#team"><i class="fas fa-users"></i> Équipe</a></li>
+                <li><a href="#settings"><i class="fas fa-cog"></i> Paramètres</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <!-- Section Tableau de Bord -->
+            <section id="dashboard" class="section active">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Vue d'Ensemble</h2>
+                    <div class="version-info">
+                        <span class="version-badge">Version 1.0</span>
+                        <span class="deadline">Déploiement prévu dans <span id="days-remaining">--</span> jours</span>
+                    </div>
+                </div>
+
+                <div class="progress-overview">
+                    <div class="progress-card">
+                        <div class="progress-circle">
+                            <svg class="progress-ring" width="120" height="120">
+                                <circle class="progress-ring-circle" cx="60" cy="60" r="50" fill="transparent" stroke="#e0e0e0" stroke-width="8"/>
+                                <circle class="progress-ring-circle progress-ring-fill" cx="60" cy="60" r="50" fill="transparent" stroke="#4CAF50" stroke-width="8" stroke-linecap="round"/>
+                            </svg>
+                            <div class="progress-text">
+                                <span class="progress-percentage" id="overall-progress">0%</span>
+                                <span class="progress-label">Global</span>
+                            </div>
+                        </div>
+                        <h3>Progression Globale</h3>
+                        <p id="overall-stats">0 fonctionnalités terminées sur 0</p>
+                    </div>
+
+                    <div class="category-progress">
+                        <div class="category-card">
+                            <h4><i class="fas fa-bed"></i> Hôtels</h4>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="hotels-progress" style="width: 0%"></div>
+                            </div>
+                            <span class="category-percentage" id="hotels-percentage">0%</span>
+                        </div>
+                        <div class="category-card">
+                            <h4><i class="fas fa-plane"></i> Vols</h4>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="flights-progress" style="width: 0%"></div>
+                            </div>
+                            <span class="category-percentage" id="flights-percentage">0%</span>
+                        </div>
+                        <div class="category-card">
+                            <h4><i class="fas fa-map-marked-alt"></i> Tours</h4>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="tours-progress" style="width: 0%"></div>
+                            </div>
+                            <span class="category-percentage" id="tours-percentage">0%</span>
+                        </div>
+                        <div class="category-card">
+                            <h4><i class="fas fa-calendar-alt"></i> Événements</h4>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="events-progress" style="width: 0%"></div>
+                            </div>
+                            <span class="category-percentage" id="events-percentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3><i class="fas fa-clock"></i> Activité Récente</h3>
+                    <div class="activity-list" id="activity-list">
+                        <div class="activity-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Projet initialisé</span>
+                            <span class="activity-time">Maintenant</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Fonctionnalités -->
+            <section id="features" class="section">
+                <div class="features-header">
+                    <h2><i class="fas fa-list-check"></i> Fonctionnalités</h2>
+                    <div class="filter-controls">
+                        <select id="category-filter">
+                            <option value="all">Toutes les catégories</option>
+                            <option value="hotels">Hôtels</option>
+                            <option value="flights">Vols</option>
+                            <option value="tours">Tours</option>
+                            <option value="events">Événements</option>
+                            <option value="general">Général</option>
+                        </select>
+                        <select id="status-filter">
+                            <option value="all">Tous les statuts</option>
+                            <option value="pending">En attente</option>
+                            <option value="completed">Terminé</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="features-grid" id="features-grid">
+                    <!-- Les fonctionnalités seront générées dynamiquement -->
+                </div>
+
+                <div class="add-feature">
+                    <button class="btn btn-primary" onclick="showAddFeatureModal()">
+                        <i class="fas fa-plus"></i> Ajouter une Fonctionnalité
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section Équipe -->
+            <section id="team" class="section">
+                <h2><i class="fas fa-users"></i> Équipe</h2>
+                <div class="team-grid" id="team-grid">
+                    <!-- Les membres de l'équipe seront générés dynamiquement -->
+                </div>
+                <div class="add-member">
+                    <button class="btn btn-primary" onclick="showAddMemberModal()">
+                        <i class="fas fa-user-plus"></i> Ajouter un Membre
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section Paramètres -->
+            <section id="settings" class="section">
+                <h2><i class="fas fa-cog"></i> Paramètres</h2>
+                <div class="settings-grid">
+                    <div class="setting-card">
+                        <h3><i class="fas fa-calendar"></i> Dates de Déploiement</h3>
+                        <div class="setting-item">
+                            <label>Version 1.0 (Premier déploiement):</label>
+                            <input type="date" id="v1-deadline" value="2024-06-01">
+                        </div>
+                        <div class="setting-item">
+                            <label>Version 2.0 (6 mois après):</label>
+                            <input type="date" id="v2-deadline" value="2024-12-01">
+                        </div>
+                    </div>
+                    <div class="setting-card">
+                        <h3><i class="fas fa-download"></i> Sauvegarde</h3>
+                        <div class="setting-buttons">
+                            <button class="btn btn-secondary" onclick="exportData()">
+                                <i class="fas fa-download"></i> Exporter les Données
+                            </button>
+                            <button class="btn btn-secondary" onclick="importData()">
+                                <i class="fas fa-upload"></i> Importer les Données
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modales -->
+    <div id="add-feature-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Ajouter une Fonctionnalité</h3>
+                <span class="close" onclick="closeModal('add-feature-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="add-feature-form">
+                    <div class="form-group">
+                        <label for="feature-name">Nom de la fonctionnalité:</label>
+                        <input type="text" id="feature-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="feature-category">Catégorie:</label>
+                        <select id="feature-category" required>
+                            <option value="hotels">Hôtels</option>
+                            <option value="flights">Vols</option>
+                            <option value="tours">Tours</option>
+                            <option value="events">Événements</option>
+                            <option value="general">Général</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="feature-description">Description:</label>
+                        <textarea id="feature-description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="feature-priority">Priorité:</label>
+                        <select id="feature-priority">
+                            <option value="Critique">Critique</option>
+                            <option value="Haute">Haute</option>
+                            <option value="Moyenne" selected>Moyenne</option>
+                            <option value="Basse">Basse</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="feature-estimated-hours">Heures estimées:</label>
+                        <input type="number" id="feature-estimated-hours" min="0" step="0.5" placeholder="Ex: 8.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="feature-assigned-to">Assigné à:</label>
+                        <select id="feature-assigned-to">
+                            <option value="">Non assigné</option>
+                            <option value="1">Administrateur</option>
+                            <option value="2">Développeur Frontend</option>
+                            <option value="3">Développeur Backend</option>
+                            <option value="4">Designer UX/UI</option>
+                            <option value="5">Chef de Projet</option>
+                            <option value="6">Testeur QA</option>
+                            <option value="7">Analyste Business</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="feature-due-date">Date d'échéance:</label>
+                        <input type="date" id="feature-due-date">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('add-feature-modal')">Annuler</button>
+                <button class="btn btn-primary" onclick="addFeature()">Ajouter</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-member-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Ajouter un Membre</h3>
+                <span class="close" onclick="closeModal('add-member-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="add-member-form">
+                    <div class="form-group">
+                        <label for="member-name">Nom:</label>
+                        <input type="text" id="member-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="member-email">Email:</label>
+                        <input type="email" id="member-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="member-role">Rôle:</label>
+                        <select id="member-role">
+                            <option value="admin">Administrateur</option>
+                            <option value="developer">Développeur</option>
+                            <option value="designer">Designer</option>
+                            <option value="manager">Chef de Projet</option>
+                            <option value="tester">Testeur QA</option>
+                            <option value="analyst">Analyste Business</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('add-member-modal')">Annuler</button>
+                <button class="btn btn-primary" onclick="addMember()">Ajouter</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
